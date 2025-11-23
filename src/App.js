@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import Head from './components/Head/Head'
+import Item from './components/Item/Item'
+import todoContext from './context'
+import useTodos from './useTodos'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const App = ()=>{
+    const {todos,addTodo,deleteTodo,changeCheck} = useTodos()
+
+    return (
+        <todoContext.Provider value={{addTodo,deleteTodo,changeCheck,todos}}>
+            <Head></Head>
+            <ul>
+            {
+                todos.map((todoObj)=>{
+                    return <Item key={todoObj.id} todoObj={todoObj}></Item>
+                })
+            }
+            </ul>
+        </todoContext.Provider>
+    )
 }
 
-export default App;
+export default App
